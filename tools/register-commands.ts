@@ -83,6 +83,19 @@ const commands: SlashCommand[] = [
     ],
   },
   {
+    name: "pull-request",
+    description: "Link to a Bitburner pull request",
+    type: 1,
+    options: [
+      {
+        name: "number",
+        description: "Pull request number",
+        type: 4,
+        required: true,
+      },
+    ],
+  },
+  {
     name: "fun",
     description: "Show something funny",
     type: 1,

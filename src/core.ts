@@ -76,6 +76,8 @@ export async function handleDiscordRequest(request: Request): Promise<Response> 
         return handleTipAndFun(interaction, tipHandlers);
       case "fun":
         return handleTipAndFun(interaction, funHandlers);
+      case "pull-request":
+        return handlePullRequest(interaction);
     }
   }
 
@@ -251,7 +253,7 @@ async function search(searchText: string, searchOptions: SearchOptions): Promise
 }
 
 function handleTipAndFun(interaction: Interaction, handlers: TipAndFunHandler) {
-  const topic = interaction.data.options?.[0].value ?? "";
+  const topic = interaction.data.options?.[0]?.value ?? "";
   if (typeof topic !== "string") {
     throw new Error(`topic must be a string. topic: ${topic}. typeof topic: ${typeof topic}`);
   }
@@ -275,6 +277,25 @@ function handleTipAndFun(interaction: Interaction, handlers: TipAndFunHandler) {
       ...(handler?.embedImage && {
         embeds: [{ image: { url: handler.embedImage } }],
       }),
+    },
+  });
+}
+
+function handlePullRequest(interaction: Interaction) {
+  const number = interaction.data.options?.[0]?.value;
+  if (typeof number !== "number" || !Number.isSafeInteger(number) || number < 1) {
+    return Response.json({
+      type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+      data: {
+        content: "Invalid pull request number",
+      },
+    });
+  }
+
+  return Response.json({
+    type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+    data: {
+      content: `<https://github.com/bitburner-official/bitburner-src/pull/${number}>`,
     },
   });
 }

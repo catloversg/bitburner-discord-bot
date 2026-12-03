@@ -21,7 +21,7 @@ export interface Interaction {
   // this property for those interaction types, so it is defined as required to avoid unnecessary type checks.
   data: {
     name: string;
-    options?: { name: string; type: number; value: string | boolean; focused?: boolean }[];
+    options?: { name: string; type: number; value: string | number | boolean; focused?: boolean }[];
     custom_id?: string;
   };
   id: string;
