@@ -361,7 +361,7 @@ export const tipHandlers: TipAndFunHandler = [
 like this
 \\\`\\\`\\\`
 Those are backticks, not quotes. Found to the left of the 1 key on many keyboards.`,
-    embedImage: "https://muon.blog/botmedia/codeformat.png",
+    embedImage: "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/codeformat.png",
   },
   {
     match: (topic) => topic === "strikeformat",
@@ -377,7 +377,7 @@ Those are pipe symbols`,
   },
   {
     match: (topic) => topic === "longcode",
-    handle: () => "https://muon.blog/botmedia/longcode.png",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/longcode.png",
   },
 ];
 
@@ -388,27 +388,27 @@ export const funHandlers: TipAndFunHandler = [
   },
   {
     match: (topic) => topic === "poast coad",
-    handle: () => "https://muon.blog/botmedia/poastcoad.png",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/poastcoad.png",
   },
   {
     match: (topic) => /^ps(ps)+/.test(topic),
-    handle: () => "https://muon.blog/botmedia/psps.png",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/psps.png",
   },
   {
     match: (topic) => /^cong(r|l)at(s|u(r|l)ations)?$/.test(topic),
-    handle: () => "https://muon.blog/botmedia/conglats.gif",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/conglats.gif",
   },
   {
     match: (topic) => topic === "spam",
-    handle: () => "https://media.tenor.com/_H10DMOzzzsAAAAM/spam.gif",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/spam.gif",
   },
   {
     match: (topic) => topic === "yuri",
-    handle: () => "https://muon.blog/botmedia/yuri.png",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/yuri.png",
   },
   {
     match: (topic) => topic === "zoe" || topic === "zoë",
-    handle: () => "https://muon.blog/botmedia/zoe.jpg",
+    handle: () => "https://cdn.jsdelivr.net/gh/catloversg/bitburner-discord-bot@main/assets/zoe.jpg",
   },
   {
     match: (topic) => topic.includes("quack") || topic.includes("duck"),
